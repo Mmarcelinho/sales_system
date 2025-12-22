@@ -15,12 +15,16 @@ public sealed class UnitOfWork(DbSession session) : IUnitOfWork
     public Task CommitAsync()
     {
         _session.Transaction?.Commit();
+        _session.Transaction?.Dispose();
+        _session.Transaction = null;
         return Task.CompletedTask;
     }
 
     public Task RollbackAsync()
     {
         _session.Transaction?.Rollback();
+        _session.Transaction?.Dispose();
+        _session.Transaction = null;
         return Task.CompletedTask;
     }
 }

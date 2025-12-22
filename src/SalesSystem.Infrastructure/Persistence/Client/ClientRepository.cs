@@ -1,5 +1,7 @@
 using Dapper;
 using SalesSystem.Domain.Client.Repositories;
+using SalesSystem.Domain.Client.ValueObjects;
+using static SalesSystem.Infrastructure.Persistence.Client.ClientQueries;
 
 namespace SalesSystem.Infrastructure.Persistence.Client;
 
@@ -69,25 +71,47 @@ public sealed class ClientRepository(DbSession session) : IClientRepository
 
     public async Task<Domain.Client.Models.Client?> GetByIdAsync(int id)
     {
-        var qm = ClientQueries.GetById(id);
+        var query = ClientQueries.GetById(id);
 
-        return await _session.Connection.QuerySingleOrDefaultAsync<Domain.Client.Models.Client>(
-            qm.Query,
-            qm.Parameters,
-            _session.Transaction
+        var row = await _session.Connection.QuerySingleOrDefaultAsync<ClientRow>(
+            query.Query,
+            query.Parameters
         );
+
+        if (row is null)
+            return null;
+
+        var client = Domain.Client.Models.Client.Create(
+        row.Name,
+        row.Email,
+        row.Phone
+    );
+
+        client.Id = row.Id;  
+
+        return client;
     }
 
     public async Task<IReadOnlyList<Domain.Client.Models.Client>> GetAllAsync()
     {
-        var qm = ClientQueries.GetAll();
+        var query = ClientQueries.GetAll();
 
-        var list = await _session.Connection.QueryAsync<Domain.Client.Models.Client>(
-            qm.Query,
-            qm.Parameters,
-            _session.Transaction
+        var rows = await _session.Connection.QueryAsync<ClientRow>(
+            query.Query,
+            query.Parameters
         );
 
-        return [.. list];
+        return [.. rows
+        .Select(row =>
+        {
+            var client = Domain.Client.Models.Client.Create(
+                row.Name,
+                row.Email,
+                row.Phone
+            );
+
+            client.Id = row.Id;
+            return client;
+        })];
     }
 }

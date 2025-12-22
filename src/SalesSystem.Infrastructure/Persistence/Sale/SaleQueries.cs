@@ -32,4 +32,12 @@ public static class SaleQueries
             UnitPrice = unitPrice,
             LineTotal = lineTotal
         });
+
+    public static QueryModel ExistsForClient(int clientId) =>
+        new("""
+            SELECT 1
+            FROM sales
+            WHERE client_id = @ClientId
+            LIMIT 1;
+        """, new { ClientId = clientId });
 }
