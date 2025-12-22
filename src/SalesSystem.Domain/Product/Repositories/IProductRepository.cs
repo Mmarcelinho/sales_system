@@ -6,12 +6,12 @@ public interface IProductRepository
 {
     Task<Product.Models.Product?> GetByIdAsync(int id);
 
-    Task<IReadOnlyList<Product.Models.Product>> GetAllAsync();
+    Task<IReadOnlyList<Models.Product>> GetAllAsync();
 
-    Task<IReadOnlyList<Product.Models.Product>> GetByIdsAsync(IEnumerable<int> ids);
-    Task<int> AddAsync(Product.Models.Product product);
+    Task<IReadOnlyList<Models.Product>> GetByIdsAsync(IEnumerable<int> ids);
+    Task<int> AddAsync(Models.Product product);
 
-    Task UpdateAsync(Product.Models.Product product);
+    Task UpdateAsync(Models.Product product);
 
     Task RemoveAsync(int id);
 }
