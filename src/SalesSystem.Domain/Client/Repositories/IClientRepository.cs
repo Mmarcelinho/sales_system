@@ -4,12 +4,12 @@ public interface IClientRepository
 {
     Task<bool> EmailExistsAsync(string email);
 
-    Task<Client.Models.Client?> GetByIdAsync(int id);
+    Task<Models.Client?> GetByIdAsync(int id);
 
-    Task<IReadOnlyList<Client.Models.Client>> GetAllAsync();
+    Task<IReadOnlyList<Models.Client>> GetAllAsync();
 
-    Task<int> AddAsync(Client.Models.Client client);
+    Task<int> AddAsync(Models.Client client);
 
-    Task UpdateAsync(Client.Models.Client client);
+    Task UpdateAsync(Models.Client client);
     Task RemoveAsync(int id);
 }
