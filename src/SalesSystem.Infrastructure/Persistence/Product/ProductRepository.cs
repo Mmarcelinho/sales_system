@@ -85,14 +85,17 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
         );
     }
 
-    public async Task RemoveAsync(int id)
+    public async Task<int> RemoveAsync(int id)
     {
-        var qm = ProductQueries.Delete(id);
+        var query = ProductQueries.Delete(id);
 
-        await _session.Connection.ExecuteAsync(
-            qm.Query,
-            qm.Parameters,
+        var affectedRows = await _session.Connection.ExecuteAsync(
+            query.Query,
+            query.Parameters,
             _session.Transaction
         );
+
+        return affectedRows;
     }
+
 }

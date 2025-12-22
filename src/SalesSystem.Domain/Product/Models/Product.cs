@@ -4,6 +4,8 @@ namespace SalesSystem.Domain.Product.Models;
 
 public sealed class Product
 {
+    internal Product() { }
+    
     private Product(string name, string description, decimal price, int stock)
     {
         Name = name;

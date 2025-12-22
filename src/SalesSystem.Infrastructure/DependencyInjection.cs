@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using SalesSystem.Domain;
 using SalesSystem.Domain.Client.Repositories;
 using SalesSystem.Domain.Common.Interfaces;
 using SalesSystem.Domain.Product.Repositories;
