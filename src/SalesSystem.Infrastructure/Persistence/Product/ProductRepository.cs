@@ -13,8 +13,7 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
 
         return await _session.Connection.QuerySingleOrDefaultAsync<Domain.Product.Models.Product>(
             qm.Query,
-            qm.Parameters,
-            _session.Transaction
+            qm.Parameters
         );
     }
 
@@ -24,8 +23,7 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
 
         var list = await _session.Connection.QueryAsync<Domain.Product.Models.Product>(
             qm.Query,
-            qm.Parameters,
-            _session.Transaction
+            qm.Parameters
         );
 
         return [.. list];
@@ -42,8 +40,7 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
 
         var list = await _session.Connection.QueryAsync<Domain.Product.Models.Product>(
             qm.Query,
-            qm.Parameters,
-            _session.Transaction
+            qm.Parameters
         );
 
         return [.. list];

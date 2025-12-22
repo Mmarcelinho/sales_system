@@ -48,4 +48,16 @@ public sealed class SaleRepository : ISaleRepository
             _session.Transaction
         );
     }
+
+    public async Task<bool> ExistsForClientAsync(int clientId)
+    {
+        var query = SaleQueries.ExistsForClient(clientId);
+
+        var result = await _session.Connection.ExecuteScalarAsync<int?>(
+            query.Query,
+            query.Parameters
+        );
+
+        return result.HasValue;
+    }
 }

@@ -14,6 +14,14 @@ public sealed class Client
         Phone = phone;
     }
 
+    private Client(int id, string name, Email email, string phone)
+    {
+        Id = id;
+        Name = name;
+        Email = email;
+        Phone = phone;
+    }
+
     public int Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public Email Email { get; set; } = default!;

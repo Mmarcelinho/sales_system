@@ -9,7 +9,7 @@ public static class ClientQueries
             SELECT
                 id    AS "Id",
                 name  AS "Name",
-                email AS "Email.Value",
+                email AS "Email",
                 phone AS "Phone"
             FROM clients
             ORDER BY name;
@@ -20,7 +20,7 @@ public static class ClientQueries
             SELECT
                 id    AS "Id",
                 name  AS "Name",
-                email AS "Email.Value",
+                email AS "Email",
                 phone AS "Phone"
             FROM clients
             WHERE id = @Id;
@@ -52,4 +52,11 @@ public static class ClientQueries
 
     public static QueryModel Delete(int id) =>
         new("DELETE FROM clients WHERE id=@Id;", new { Id = id });
+
+    internal sealed record ClientRow(
+    int Id,
+    string Name,
+    string Email,
+    string Phone
+);
 }

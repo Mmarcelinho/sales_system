@@ -1,10 +1,12 @@
 using Microsoft.Extensions.DependencyInjection;
 using SalesSystem.Application.Clients.Create;
-using SalesSystem.Application.Clients.Update;
 using SalesSystem.Application.Clients.Delete;
+using SalesSystem.Application.Clients.List;
+using SalesSystem.Application.Clients.Update;
 using SalesSystem.Application.Products.Create;
-using SalesSystem.Application.Products.Update;
 using SalesSystem.Application.Products.Delete;
+using SalesSystem.Application.Products.List;
+using SalesSystem.Application.Products.Update;
 using SalesSystem.Application.Sales.Create;
 
 namespace SalesSystem.Application;
@@ -25,6 +27,7 @@ public static class DependencyInjection
     private static IServiceCollection AddClientServices(
         this IServiceCollection services)
     {
+        services.AddScoped<IListClientsService, ListClientsService>();
         services.AddScoped<ICreateClientService, CreateClientService>();
         services.AddScoped<CreateClientValidator>();
 
@@ -39,6 +42,7 @@ public static class DependencyInjection
     private static IServiceCollection AddProductServices(
         this IServiceCollection services)
     {
+        services.AddScoped<IListProductsService, ListProductsService>();
         services.AddScoped<ICreateProductService, CreateProductService>();
         services.AddScoped<CreateProductValidator>();
 
