@@ -13,5 +13,5 @@ public interface IProductRepository
 
     Task UpdateAsync(Models.Product product);
 
-    Task RemoveAsync(int id);
+    Task<int> RemoveAsync(int id);
 }

@@ -54,15 +54,17 @@ public sealed class ClientRepository(DbSession session) : IClientRepository
         );
     }
 
-    public async Task RemoveAsync(int id)
+    public async Task<int> RemoveAsync(int id)
     {
-        var qm = ClientQueries.Delete(id);
+        var query = ClientQueries.Delete(id);
 
-        await _session.Connection.ExecuteAsync(
-            qm.Query,
-            qm.Parameters,
+        var affectedRows = await _session.Connection.ExecuteAsync(
+            query.Query,
+            query.Parameters,
             _session.Transaction
         );
+
+        return affectedRows;
     }
 
     public async Task<Domain.Client.Models.Client?> GetByIdAsync(int id)
