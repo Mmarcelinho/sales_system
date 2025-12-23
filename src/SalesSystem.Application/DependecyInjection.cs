@@ -7,6 +7,7 @@ using SalesSystem.Application.Products.Create;
 using SalesSystem.Application.Products.Delete;
 using SalesSystem.Application.Products.List;
 using SalesSystem.Application.Products.Update;
+using SalesSystem.Application.Reports;
 using SalesSystem.Application.Sales.Create;
 
 namespace SalesSystem.Application;
@@ -19,7 +20,8 @@ public static class DependencyInjection
         services
             .AddClientServices()
             .AddProductServices()
-            .AddSaleServices();
+            .AddSaleServices()
+            .AddReportServices();
 
         return services;
     }
@@ -59,6 +61,14 @@ public static class DependencyInjection
     {
         services.AddScoped<ICreateSaleService, CreateSaleService>();
         services.AddScoped<CreateSaleValidator>();
+
+        return services;
+    }
+
+    private static IServiceCollection AddReportServices(
+        this IServiceCollection services)
+    {
+        services.AddScoped<ISalesReportService, SalesReportService>();
 
         return services;
     }

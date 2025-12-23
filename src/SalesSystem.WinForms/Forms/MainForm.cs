@@ -22,14 +22,21 @@ public partial class MainForm : Form
     private void btnProducts_Click(object sender, EventArgs e)
     {
         using var scope = _serviceProvider.CreateScope();
-        var clientForm = scope.ServiceProvider.GetRequiredService<ProductForm>();
-        clientForm.ShowDialog();
+        var productForm = scope.ServiceProvider.GetRequiredService<ProductForm>();
+        productForm.ShowDialog();
     }
 
     private void btnSales_Click(object sender, EventArgs e)
     {
         using var scope = _serviceProvider.CreateScope();
-        var clientForm = scope.ServiceProvider.GetRequiredService<SaleForm>();
-        clientForm.ShowDialog();
+        var saleForm = scope.ServiceProvider.GetRequiredService<SaleForm>();
+        saleForm.ShowDialog();
+    }
+
+    private void btnReport_Click(object sender, EventArgs e)
+    {
+        using var scope = _serviceProvider.CreateScope();
+        var reportForm = scope.ServiceProvider.GetRequiredService<SalesReportForm>();
+        reportForm.ShowDialog();
     }
 }

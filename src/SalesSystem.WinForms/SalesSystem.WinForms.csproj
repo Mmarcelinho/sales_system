@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Report\SalesReport.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Report\SalesReport.rdlc" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SalesSystem.Application\SalesSystem.Application.csproj" />
     <ProjectReference Include="..\SalesSystem.Domain\SalesSystem.Domain.csproj" />
     <ProjectReference Include="..\SalesSystem.Infrastructure\SalesSystem.Infrastructure.csproj" />
@@ -24,6 +32,7 @@
     <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.FileExtensions" Version="10.0.1" />
     <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.1" />
+    <PackageReference Include="ReportViewerCore.WinForms" Version="15.1.29" />
   </ItemGroup>
 
 </Project>
