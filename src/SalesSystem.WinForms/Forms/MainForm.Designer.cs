@@ -30,12 +30,13 @@
         {
             btnClients = new Button();
             btnProducts = new Button();
+            btnSales = new Button();
             SuspendLayout();
             // 
             // btnClients
             // 
-            btnClients.BackColor = SystemColors.Info;
-            btnClients.Location = new Point(21, 29);
+            btnClients.BackColor = Color.FromArgb(224, 224, 224);
+            btnClients.Location = new Point(247, 21);
             btnClients.Name = "btnClients";
             btnClients.Size = new Size(280, 91);
             btnClients.TabIndex = 0;
@@ -45,8 +46,8 @@
             // 
             // btnProducts
             // 
-            btnProducts.BackColor = SystemColors.Info;
-            btnProducts.Location = new Point(21, 148);
+            btnProducts.BackColor = Color.FromArgb(224, 224, 224);
+            btnProducts.Location = new Point(247, 151);
             btnProducts.Name = "btnProducts";
             btnProducts.Size = new Size(280, 91);
             btnProducts.TabIndex = 1;
@@ -54,11 +55,23 @@
             btnProducts.UseVisualStyleBackColor = false;
             btnProducts.Click += btnProducts_Click;
             // 
+            // btnSales
+            // 
+            btnSales.BackColor = Color.FromArgb(224, 224, 224);
+            btnSales.Location = new Point(247, 295);
+            btnSales.Name = "btnSales";
+            btnSales.Size = new Size(280, 91);
+            btnSales.TabIndex = 2;
+            btnSales.Text = "Vendas";
+            btnSales.UseVisualStyleBackColor = false;
+            btnSales.Click += btnSales_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnSales);
             Controls.Add(btnProducts);
             Controls.Add(btnClients);
             Name = "MainForm";
@@ -70,5 +83,6 @@
 
         private Button btnClients;
         private Button btnProducts;
+        private Button btnSales;
     }
 }

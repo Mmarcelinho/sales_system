@@ -26,6 +26,7 @@ internal static class Program
         services.AddTransient<MainForm>();
         services.AddTransient<ClientForm>();
         services.AddTransient<ProductForm>();
+        services.AddTransient<SaleForm>();
 
         var serviceProvider = services.BuildServiceProvider();
 
