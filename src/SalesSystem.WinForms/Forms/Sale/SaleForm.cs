@@ -2,7 +2,7 @@
 using SalesSystem.Application.Products.List;
 using SalesSystem.Application.Sales.Create;
 using SalesSystem.Domain.Product.Models;
-using SalesSystem.WinForms.Forms.ViewModels;
+using SalesSystem.WinForms.Forms.Sale.ViewModels;
 
 namespace SalesSystem.WinForms.Forms;
 
@@ -64,7 +64,7 @@ public partial class SaleForm : Form
         if (dgvProducts.CurrentRow is null)
             return;
 
-        var product = (Product)dgvProducts.CurrentRow.DataBoundItem;
+        var product = (Product)dgvProducts.CurrentRow.DataBoundItem!;
         var quantity = (int)nudQuantity.Value;
 
         if (quantity <= 0)
@@ -112,7 +112,7 @@ public partial class SaleForm : Form
         }
 
         var command = new CreateSaleCommand(
-            ClientId: (int)cmbClients.SelectedValue,
+            ClientId: (int)cmbClients.SelectedValue!,
             Items: [.. _saleItems.Select(i =>
                 new SaleItemInput(i.ProductId, i.Quantity)
             )]

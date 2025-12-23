@@ -2,18 +2,11 @@
 
 namespace SalesSystem.Application.Reports;
 
-public sealed class SalesReportService : ISalesReportService
+public sealed class SalesReportService(ISalesReportRepository repository) : ISalesReportService
 {
-    private readonly ISalesReportRepository _repository;
-
-    public SalesReportService(ISalesReportRepository repository)
-    {
-        _repository = repository;
-    }
-
     public async Task<DataTable> GetByPeriodAsync(DateTime start, DateTime end)
     {
-        var rawData = await _repository.GetSalesByPeriodAsync(start, end);
+        var rawData = await repository.GetSalesByPeriodAsync(start, end);
 
         var table = SalesReportDataTable.Create();
 

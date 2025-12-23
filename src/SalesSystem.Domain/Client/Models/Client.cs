@@ -6,7 +6,7 @@ namespace SalesSystem.Domain.Client.Models;
 public sealed class Client
 {
     internal Client() { }
-    
+
     private Client(string name, Email email, string phone)
     {
         Name = name;

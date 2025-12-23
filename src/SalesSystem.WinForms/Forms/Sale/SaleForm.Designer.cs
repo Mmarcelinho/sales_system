@@ -29,6 +29,7 @@ namespace SalesSystem.WinForms.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SaleForm));
             cmbClients = new ComboBox();
             dgvProducts = new DataGridView();
             nudQuantity = new NumericUpDown();
@@ -98,17 +99,19 @@ namespace SalesSystem.WinForms.Forms
             // 
             // btnAddItem
             // 
-            btnAddItem.Location = new Point(316, 314);
+            btnAddItem.BackColor = Color.FromArgb(192, 255, 255);
+            btnAddItem.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAddItem.Location = new Point(283, 303);
             btnAddItem.Name = "btnAddItem";
-            btnAddItem.Size = new Size(144, 29);
+            btnAddItem.Size = new Size(177, 47);
             btnAddItem.TabIndex = 5;
             btnAddItem.Text = "Adicionar item";
-            btnAddItem.UseVisualStyleBackColor = true;
+            btnAddItem.UseVisualStyleBackColor = false;
             btnAddItem.Click += btnAddItem_Click;
             // 
             // btnFinishSale
             // 
-            btnFinishSale.BackColor = Color.GreenYellow;
+            btnFinishSale.BackColor = Color.FromArgb(192, 255, 192);
             btnFinishSale.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnFinishSale.Location = new Point(287, 519);
             btnFinishSale.Name = "btnFinishSale";
@@ -142,6 +145,7 @@ namespace SalesSystem.WinForms.Forms
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(781, 641);
             Controls.Add(lblTotal);
             Controls.Add(lblQuantity);
@@ -152,8 +156,10 @@ namespace SalesSystem.WinForms.Forms
             Controls.Add(nudQuantity);
             Controls.Add(dgvProducts);
             Controls.Add(cmbClients);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "SaleForm";
-            Text = "SaleForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Vendas";
             Load += SaleForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvProducts).EndInit();
             ((System.ComponentModel.ISupportInitialize)nudQuantity).EndInit();

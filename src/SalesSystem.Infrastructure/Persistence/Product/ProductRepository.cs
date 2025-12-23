@@ -5,13 +5,11 @@ namespace SalesSystem.Infrastructure.Persistence.Product;
 
 public sealed class ProductRepository(DbSession session) : IProductRepository
 {
-    private readonly DbSession _session = session;
-
     public async Task<Domain.Product.Models.Product?> GetByIdAsync(int id)
     {
         var qm = ProductQueries.GetById(id);
 
-        return await _session.Connection.QuerySingleOrDefaultAsync<Domain.Product.Models.Product>(
+        return await session.Connection.QuerySingleOrDefaultAsync<Domain.Product.Models.Product>(
             qm.Query,
             qm.Parameters
         );
@@ -21,7 +19,7 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
     {
         var qm = ProductQueries.GetAll();
 
-        var list = await _session.Connection.QueryAsync<Domain.Product.Models.Product>(
+        var list = await session.Connection.QueryAsync<Domain.Product.Models.Product>(
             qm.Query,
             qm.Parameters
         );
@@ -34,11 +32,11 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
         var idsArray = ids?.ToArray() ?? [];
 
         if (idsArray.Length == 0)
-            return Array.Empty<Domain.Product.Models.Product>();
+            return [];
 
         var qm = ProductQueries.GetByIds(idsArray);
 
-        var list = await _session.Connection.QueryAsync<Domain.Product.Models.Product>(
+        var list = await session.Connection.QueryAsync<Domain.Product.Models.Product>(
             qm.Query,
             qm.Parameters
         );
@@ -55,10 +53,10 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
             product.Stock
         );
 
-        var id = await _session.Connection.ExecuteScalarAsync<int>(
+        var id = await session.Connection.ExecuteScalarAsync<int>(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
 
         product.Id = id;
@@ -75,10 +73,10 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
             product.Stock
         );
 
-        await _session.Connection.ExecuteAsync(
+        await session.Connection.ExecuteAsync(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
     }
 
@@ -86,13 +84,12 @@ public sealed class ProductRepository(DbSession session) : IProductRepository
     {
         var query = ProductQueries.Delete(id);
 
-        var affectedRows = await _session.Connection.ExecuteAsync(
+        var affectedRows = await session.Connection.ExecuteAsync(
             query.Query,
             query.Parameters,
-            _session.Transaction
+            session.Transaction
         );
 
         return affectedRows;
     }
-
 }

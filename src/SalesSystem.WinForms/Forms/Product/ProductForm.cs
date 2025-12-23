@@ -58,7 +58,7 @@ public partial class ProductForm : Form
 
         var row = dgvProducts.Rows[e.RowIndex];
 
-        _selectedProductId = (int)row.Cells["Id"].Value;
+        _selectedProductId = (int)row.Cells["Id"].Value!;
 
         txtName.Text = row.Cells["Name"].Value?.ToString();
         txtDescription.Text = row.Cells["Description"].Value?.ToString();

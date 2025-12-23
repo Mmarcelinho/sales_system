@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ClientForm));
             dgvClients = new DataGridView();
             txtPhone = new TextBox();
             btnSave = new Button();
@@ -54,62 +55,72 @@
             // 
             // txtPhone
             // 
+            txtPhone.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtPhone.Location = new Point(494, 55);
             txtPhone.Name = "txtPhone";
             txtPhone.PlaceholderText = "Telefone";
-            txtPhone.Size = new Size(125, 27);
+            txtPhone.Size = new Size(125, 31);
             txtPhone.TabIndex = 3;
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(445, 134);
+            btnSave.BackColor = Color.FromArgb(192, 255, 192);
+            btnSave.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSave.Location = new Point(494, 134);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(94, 29);
+            btnSave.Size = new Size(111, 42);
             btnSave.TabIndex = 4;
             btnSave.Text = "Salvar";
-            btnSave.UseVisualStyleBackColor = true;
+            btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(334, 134);
+            btnUpdate.BackColor = Color.FromArgb(255, 255, 192);
+            btnUpdate.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdate.Location = new Point(333, 134);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(94, 29);
+            btnUpdate.Size = new Size(114, 42);
             btnUpdate.TabIndex = 5;
             btnUpdate.Text = "Atualizar";
-            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.UseVisualStyleBackColor = false;
             btnUpdate.Click += btnUpdate_Click;
             // 
             // txtEmail
             // 
+            txtEmail.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtEmail.Location = new Point(322, 55);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "Email";
-            txtEmail.Size = new Size(125, 27);
+            txtEmail.Size = new Size(125, 31);
             txtEmail.TabIndex = 6;
             // 
             // txtName
             // 
+            txtName.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtName.Location = new Point(150, 55);
             txtName.Name = "txtName";
             txtName.PlaceholderText = "Nome";
-            txtName.Size = new Size(125, 27);
+            txtName.Size = new Size(125, 31);
             txtName.TabIndex = 7;
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(223, 134);
+            btnDelete.BackColor = Color.FromArgb(255, 128, 128);
+            btnDelete.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.Location = new Point(170, 134);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
+            btnDelete.Size = new Size(105, 42);
             btnDelete.TabIndex = 8;
             btnDelete.Text = "Deletar";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
             // ClientForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(800, 450);
             Controls.Add(btnDelete);
             Controls.Add(txtName);
@@ -118,8 +129,10 @@
             Controls.Add(btnSave);
             Controls.Add(txtPhone);
             Controls.Add(dgvClients);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "ClientForm";
-            Text = "ClientForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Cliente";
             Load += ClientForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvClients).EndInit();
             ResumeLayout(false);

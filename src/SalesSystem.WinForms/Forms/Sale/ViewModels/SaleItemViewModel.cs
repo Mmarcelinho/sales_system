@@ -1,4 +1,4 @@
-﻿namespace SalesSystem.WinForms.Forms.ViewModels;
+﻿namespace SalesSystem.WinForms.Forms.Sale.ViewModels;
 
 public sealed record SaleItemViewModel
 {

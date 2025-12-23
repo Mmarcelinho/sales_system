@@ -4,15 +4,8 @@ using SalesSystem.Domain.Sale.Repositories;
 
 namespace SalesSystem.Infrastructure.Persistence.Sale;
 
-public sealed class SaleRepository : ISaleRepository
+public sealed class SaleRepository(DbSession session) : ISaleRepository
 {
-    private readonly DbSession _session;
-
-    public SaleRepository(DbSession session)
-    {
-        _session = session;
-    }
-
     public async Task<int> AddAsync(Domain.Sale.Models.Sale sale)
     {
         var qm = SaleQueries.InsertSale(
@@ -21,10 +14,10 @@ public sealed class SaleRepository : ISaleRepository
             sale.Total
         );
 
-        var saleId = await _session.Connection.ExecuteScalarAsync<int>(
+        var saleId = await session.Connection.ExecuteScalarAsync<int>(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
 
         sale.Id = saleId;
@@ -42,10 +35,10 @@ public sealed class SaleRepository : ISaleRepository
             item.Total
         );
 
-        await _session.Connection.ExecuteAsync(
+        await session.Connection.ExecuteAsync(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
     }
 
@@ -53,7 +46,7 @@ public sealed class SaleRepository : ISaleRepository
     {
         var query = SaleQueries.ExistsForClient(clientId);
 
-        var result = await _session.Connection.ExecuteScalarAsync<int?>(
+        var result = await session.Connection.ExecuteScalarAsync<int?>(
             query.Query,
             query.Parameters
         );
@@ -65,7 +58,7 @@ public sealed class SaleRepository : ISaleRepository
     {
         var query = SaleQueries.ExistsForProduct(productId);
 
-        var result = await _session.Connection.ExecuteScalarAsync<int?>(
+        var result = await session.Connection.ExecuteScalarAsync<int?>(
             query.Query,
             query.Parameters
         );

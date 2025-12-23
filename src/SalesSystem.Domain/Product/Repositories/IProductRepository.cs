@@ -1,10 +1,8 @@
-using SalesSystem.Domain.Product.Models;
-
 namespace SalesSystem.Domain.Product.Repositories;
 
 public interface IProductRepository
 {
-    Task<Product.Models.Product?> GetByIdAsync(int id);
+    Task<Models.Product?> GetByIdAsync(int id);
 
     Task<IReadOnlyList<Models.Product>> GetAllAsync();
 

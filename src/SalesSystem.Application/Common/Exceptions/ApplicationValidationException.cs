@@ -6,9 +6,12 @@ public sealed class ApplicationValidationException : ApplicationException
 {
     public IReadOnlyList<string> Errors { get; }
 
+    public ApplicationValidationException(string message)
+        : base(message) { }
+
     public ApplicationValidationException(IEnumerable<ValidationFailure> failures)
         : base("Erro de validação.")
     {
-        Errors = failures.Select(f => f.ErrorMessage).ToList();
+        Errors = [.. failures.Select(f => f.ErrorMessage)];
     }
 }

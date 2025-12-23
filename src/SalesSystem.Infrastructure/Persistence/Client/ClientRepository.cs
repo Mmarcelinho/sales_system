@@ -1,22 +1,19 @@
 using Dapper;
 using SalesSystem.Domain.Client.Repositories;
-using SalesSystem.Domain.Client.ValueObjects;
 using static SalesSystem.Infrastructure.Persistence.Client.ClientQueries;
 
 namespace SalesSystem.Infrastructure.Persistence.Client;
 
 public sealed class ClientRepository(DbSession session) : IClientRepository
 {
-    private readonly DbSession _session = session;
-
     public async Task<bool> EmailExistsAsync(string email)
     {
-        var qm = ClientQueries.EmailExists(email);
+        var qm = EmailExists(email);
 
-        var result = await _session.Connection.ExecuteScalarAsync<int?>(
+        var result = await session.Connection.ExecuteScalarAsync<int?>(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
 
         return result.HasValue;
@@ -24,16 +21,16 @@ public sealed class ClientRepository(DbSession session) : IClientRepository
 
     public async Task<int> AddAsync(Domain.Client.Models.Client client)
     {
-        var qm = ClientQueries.Insert(
+        var qm = Insert(
             client.Name,
             client.Email.Value,
             client.Phone
         );
 
-        var id = await _session.Connection.ExecuteScalarAsync<int>(
+        var id = await session.Connection.ExecuteScalarAsync<int>(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
 
         client.Id = id;
@@ -42,28 +39,28 @@ public sealed class ClientRepository(DbSession session) : IClientRepository
 
     public async Task UpdateAsync(Domain.Client.Models.Client client)
     {
-        var qm = ClientQueries.Update(
+        var qm = Update(
             client.Id,
             client.Name,
             client.Email.Value,
             client.Phone
         );
 
-        await _session.Connection.ExecuteAsync(
+        await session.Connection.ExecuteAsync(
             qm.Query,
             qm.Parameters,
-            _session.Transaction
+            session.Transaction
         );
     }
 
     public async Task<int> RemoveAsync(int id)
     {
-        var query = ClientQueries.Delete(id);
+        var query = Delete(id);
 
-        var affectedRows = await _session.Connection.ExecuteAsync(
+        var affectedRows = await session.Connection.ExecuteAsync(
             query.Query,
             query.Parameters,
-            _session.Transaction
+            session.Transaction
         );
 
         return affectedRows;
@@ -71,9 +68,9 @@ public sealed class ClientRepository(DbSession session) : IClientRepository
 
     public async Task<Domain.Client.Models.Client?> GetByIdAsync(int id)
     {
-        var query = ClientQueries.GetById(id);
+        var query = GetById(id);
 
-        var row = await _session.Connection.QuerySingleOrDefaultAsync<ClientRow>(
+        var row = await session.Connection.QuerySingleOrDefaultAsync<ClientRow>(
             query.Query,
             query.Parameters
         );
@@ -87,16 +84,16 @@ public sealed class ClientRepository(DbSession session) : IClientRepository
         row.Phone
     );
 
-        client.Id = row.Id;  
+        client.Id = row.Id;
 
         return client;
     }
 
     public async Task<IReadOnlyList<Domain.Client.Models.Client>> GetAllAsync()
     {
-        var query = ClientQueries.GetAll();
+        var query = GetAll();
 
-        var rows = await _session.Connection.QueryAsync<ClientRow>(
+        var rows = await session.Connection.QueryAsync<ClientRow>(
             query.Query,
             query.Parameters
         );

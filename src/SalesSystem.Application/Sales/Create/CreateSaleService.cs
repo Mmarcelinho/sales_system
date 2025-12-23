@@ -1,3 +1,4 @@
+using SalesSystem.Application.Common.Exceptions;
 using SalesSystem.Application.Common.Validation;
 using SalesSystem.Domain.Common.Interfaces;
 using SalesSystem.Domain.Product.Repositories;
@@ -6,34 +7,21 @@ using SalesSystem.Domain.Sale.Repositories;
 
 namespace SalesSystem.Application.Sales.Create;
 
-public sealed class CreateSaleService : ICreateSaleService
+public sealed class CreateSaleService(
+    IProductRepository productRepository,
+    ISaleRepository saleRepository,
+    IUnitOfWork unitOfWork,
+    CreateSaleValidator validator) : ICreateSaleService
 {
-    private readonly IProductRepository _productRepository;
-    private readonly ISaleRepository _saleRepository;
-    private readonly IUnitOfWork _unitOfWork;
-    private readonly CreateSaleValidator _validator;
-
-    public CreateSaleService(
-        IProductRepository productRepository,
-        ISaleRepository saleRepository,
-        IUnitOfWork unitOfWork,
-        CreateSaleValidator validator)
-    {
-        _productRepository = productRepository;
-        _saleRepository = saleRepository;
-        _unitOfWork = unitOfWork;
-        _validator = validator;
-    }
-
     public async Task<int> ExecuteAsync(CreateSaleCommand command)
     {
-        await _validator.ValidateAndThrowAsync(command);
+        await validator.ValidateAndThrowAsync(command);
 
         var productIds = command.Items.Select(i => i.ProductId).Distinct().ToArray();
-        var products = await _productRepository.GetByIdsAsync(productIds);
+        var products = await productRepository.GetByIdsAsync(productIds);
 
         if (products.Count != productIds.Length)
-            throw new Exception("Produto inválido.");
+            throw new ApplicationValidationException("Produto inválido.");
 
         var sale = Sale.Create(command.ClientId);
 
@@ -52,24 +40,24 @@ public sealed class CreateSaleService : ICreateSaleService
 
         sale.EnsureHasItems();
 
-        await _unitOfWork.BeginAsync();
+        await unitOfWork.BeginAsync();
         try
         {
-            var saleId = await _saleRepository.AddAsync(sale);
+            var saleId = await saleRepository.AddAsync(sale);
 
             foreach (var item in sale.Items)
             {
-                await _saleRepository.AddItemAsync(saleId, item);
-                await _productRepository.UpdateAsync(
+                await saleRepository.AddItemAsync(saleId, item);
+                await productRepository.UpdateAsync(
                     products.First(p => p.Id == item.ProductId));
             }
 
-            await _unitOfWork.CommitAsync();
+            await unitOfWork.CommitAsync();
             return saleId;
         }
         catch
         {
-            await _unitOfWork.RollbackAsync();
+            await unitOfWork.RollbackAsync();
             throw;
         }
     }

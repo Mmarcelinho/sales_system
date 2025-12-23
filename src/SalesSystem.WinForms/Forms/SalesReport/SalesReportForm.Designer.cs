@@ -47,29 +47,32 @@
             // 
             // pnlFilters
             // 
+            pnlFilters.BackColor = Color.PapayaWhip;
             pnlFilters.Controls.Add(btnGenerate);
             pnlFilters.Controls.Add(dtEnd);
             pnlFilters.Controls.Add(dtStart);
             pnlFilters.Dock = DockStyle.Bottom;
-            pnlFilters.Location = new Point(0, 405);
+            pnlFilters.Location = new Point(0, 380);
             pnlFilters.Name = "pnlFilters";
-            pnlFilters.Size = new Size(800, 45);
+            pnlFilters.Size = new Size(800, 70);
             pnlFilters.TabIndex = 1;
             // 
             // btnGenerate
             // 
-            btnGenerate.Location = new Point(552, 8);
+            btnGenerate.BackColor = Color.FromArgb(192, 255, 192);
+            btnGenerate.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnGenerate.Location = new Point(551, 9);
             btnGenerate.Name = "btnGenerate";
-            btnGenerate.Size = new Size(145, 29);
+            btnGenerate.Size = new Size(191, 37);
             btnGenerate.TabIndex = 2;
             btnGenerate.Text = "Gerar relatório";
-            btnGenerate.UseVisualStyleBackColor = true;
+            btnGenerate.UseVisualStyleBackColor = false;
             btnGenerate.Click += btnGenerate_Click;
             // 
             // dtEnd
             // 
             dtEnd.Format = DateTimePickerFormat.Short;
-            dtEnd.Location = new Point(278, 10);
+            dtEnd.Location = new Point(278, 15);
             dtEnd.Name = "dtEnd";
             dtEnd.Size = new Size(250, 27);
             dtEnd.TabIndex = 1;
@@ -77,7 +80,7 @@
             // dtStart
             // 
             dtStart.Format = DateTimePickerFormat.Short;
-            dtStart.Location = new Point(10, 10);
+            dtStart.Location = new Point(12, 15);
             dtStart.Name = "dtStart";
             dtStart.Size = new Size(250, 27);
             dtStart.TabIndex = 0;
