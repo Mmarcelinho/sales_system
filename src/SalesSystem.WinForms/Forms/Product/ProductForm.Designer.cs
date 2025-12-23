@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProductForm));
             btnDelete = new Button();
             txtName = new TextBox();
             txtDescription = new TextBox();
@@ -45,48 +46,56 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(216, 132);
+            btnDelete.BackColor = Color.FromArgb(255, 192, 192);
+            btnDelete.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDelete.Location = new Point(180, 124);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(94, 29);
+            btnDelete.Size = new Size(112, 39);
             btnDelete.TabIndex = 15;
             btnDelete.Text = "Deletar";
-            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.UseVisualStyleBackColor = false;
             btnDelete.Click += btnDelete_Click;
             // 
             // txtName
             // 
+            txtName.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtName.Location = new Point(64, 46);
             txtName.Name = "txtName";
             txtName.PlaceholderText = "Nome";
-            txtName.Size = new Size(125, 27);
+            txtName.Size = new Size(125, 31);
             txtName.TabIndex = 14;
             // 
             // txtDescription
             // 
+            txtDescription.Font = new Font("Segoe UI", 10.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             txtDescription.Location = new Point(229, 46);
             txtDescription.Name = "txtDescription";
             txtDescription.PlaceholderText = "Descrição";
-            txtDescription.Size = new Size(125, 27);
+            txtDescription.Size = new Size(125, 31);
             txtDescription.TabIndex = 13;
             // 
             // btnUpdate
             // 
-            btnUpdate.Location = new Point(334, 132);
+            btnUpdate.BackColor = Color.FromArgb(255, 255, 192);
+            btnUpdate.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdate.Location = new Point(323, 124);
             btnUpdate.Name = "btnUpdate";
-            btnUpdate.Size = new Size(94, 29);
+            btnUpdate.Size = new Size(123, 43);
             btnUpdate.TabIndex = 12;
             btnUpdate.Text = "Atualizar";
-            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.UseVisualStyleBackColor = false;
             btnUpdate.Click += btnUpdate_Click;
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(463, 132);
+            btnSave.BackColor = Color.FromArgb(192, 255, 192);
+            btnSave.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSave.Location = new Point(477, 124);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(94, 29);
+            btnSave.Size = new Size(123, 43);
             btnSave.TabIndex = 11;
             btnSave.Text = "Salvar";
-            btnSave.UseVisualStyleBackColor = true;
+            btnSave.UseVisualStyleBackColor = false;
             btnSave.Click += btnSave_Click;
             // 
             // dgvProducts
@@ -145,6 +154,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(800, 450);
             Controls.Add(lbStock);
             Controls.Add(lbPrice);
@@ -156,8 +166,10 @@
             Controls.Add(btnUpdate);
             Controls.Add(btnSave);
             Controls.Add(dgvProducts);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "ProductForm";
-            Text = "ProductForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Produtos";
             Load += ProductForm_Load;
             ((System.ComponentModel.ISupportInitialize)dgvProducts).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericPrice).EndInit();

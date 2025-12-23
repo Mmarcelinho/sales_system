@@ -56,7 +56,7 @@ public partial class ClientForm : Form
 
         var row = dgvClients.Rows[e.RowIndex];
 
-        _selectedClientId = (int)row.Cells["Id"].Value;
+        _selectedClientId = (int)row.Cells["Id"].Value!;
 
         txtName.Text = row.Cells["Name"].Value?.ToString();
         txtEmail.Text = row.Cells["Email"].Value?.ToString();

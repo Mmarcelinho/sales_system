@@ -12,10 +12,6 @@ public partial class SalesReportForm : Form
         InitializeComponent();
         _service = service;
 
-        var resources = typeof(SalesReportForm)
-        .Assembly
-        .GetManifestResourceNames();
-
         salesReportViewer.LocalReport.ReportEmbeddedResource =
             "SalesSystem.WinForms.Report.SalesReport.rdlc";
     }

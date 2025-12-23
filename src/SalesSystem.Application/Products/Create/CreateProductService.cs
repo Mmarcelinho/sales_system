@@ -5,25 +5,14 @@ using SalesSystem.Domain.Product.Repositories;
 
 namespace SalesSystem.Application.Products.Create;
 
-public sealed class CreateProductService : ICreateProductService
+public sealed class CreateProductService(
+    IProductRepository repository,
+    IUnitOfWork unitOfWork,
+    CreateProductValidator validator) : ICreateProductService
 {
-    private readonly IProductRepository _repository;
-    private readonly IUnitOfWork _unitOfWork;
-    private readonly CreateProductValidator _validator;
-
-    public CreateProductService(
-        IProductRepository repository,
-        IUnitOfWork unitOfWork,
-        CreateProductValidator validator)
-    {
-        _repository = repository;
-        _unitOfWork = unitOfWork;
-        _validator = validator;
-    }
-
     public async Task<int> ExecuteAsync(CreateProductCommand command)
     {
-        await _validator.ValidateAndThrowAsync(command);
+        await validator.ValidateAndThrowAsync(command);
 
         var product = Product.Create(
             command.Name,
@@ -32,16 +21,16 @@ public sealed class CreateProductService : ICreateProductService
             command.Stock
         );
 
-        await _unitOfWork.BeginAsync();
+        await unitOfWork.BeginAsync();
         try
         {
-            var id = await _repository.AddAsync(product);
-            await _unitOfWork.CommitAsync();
+            var id = await repository.AddAsync(product);
+            await unitOfWork.CommitAsync();
             return id;
         }
         catch
         {
-            await _unitOfWork.RollbackAsync();
+            await unitOfWork.RollbackAsync();
             throw;
         }
     }

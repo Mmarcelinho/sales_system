@@ -29,7 +29,7 @@ public static class DependencyInjection
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
 
-        services.AddScoped<DbSession>(_ =>
+        services.AddScoped(_ =>
             new DbSession(connectionString!));
 
         return services;

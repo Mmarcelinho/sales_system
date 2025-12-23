@@ -3,9 +3,9 @@ using SalesSystem.Domain.Common.Exceptions;
 namespace SalesSystem.Domain.Sale.Models;
 
 public sealed class Sale
-{   
+{
     internal Sale() { }
-    
+
     private Sale(int clientId)
     {
         ClientId = clientId;

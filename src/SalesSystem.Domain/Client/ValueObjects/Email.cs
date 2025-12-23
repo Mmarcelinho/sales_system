@@ -12,7 +12,7 @@ public sealed record Email
 
     public Email(string value)
     {
-        value = (value ?? "").Trim().ToLowerInvariant();
+        value = (value ?? "").Trim();
 
         if (!Regex.IsMatch(value))
             throw new DomainException("E-mail inválido.");

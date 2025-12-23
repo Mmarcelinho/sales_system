@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             btnClients = new Button();
             btnProducts = new Button();
             btnSales = new Button();
@@ -36,7 +37,8 @@
             // 
             // btnClients
             // 
-            btnClients.BackColor = Color.FromArgb(224, 224, 224);
+            btnClients.BackColor = Color.FromArgb(192, 255, 192);
+            btnClients.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnClients.Location = new Point(41, 42);
             btnClients.Name = "btnClients";
             btnClients.Size = new Size(280, 91);
@@ -47,7 +49,8 @@
             // 
             // btnProducts
             // 
-            btnProducts.BackColor = Color.FromArgb(224, 224, 224);
+            btnProducts.BackColor = Color.FromArgb(255, 192, 192);
+            btnProducts.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnProducts.Location = new Point(432, 42);
             btnProducts.Name = "btnProducts";
             btnProducts.Size = new Size(280, 91);
@@ -58,7 +61,8 @@
             // 
             // btnSales
             // 
-            btnSales.BackColor = Color.FromArgb(224, 224, 224);
+            btnSales.BackColor = Color.FromArgb(192, 192, 255);
+            btnSales.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnSales.Location = new Point(41, 245);
             btnSales.Name = "btnSales";
             btnSales.Size = new Size(280, 91);
@@ -69,7 +73,8 @@
             // 
             // btnReport
             // 
-            btnReport.BackColor = Color.FromArgb(224, 224, 224);
+            btnReport.BackColor = Color.FromArgb(255, 224, 192);
+            btnReport.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnReport.Location = new Point(432, 245);
             btnReport.Name = "btnReport";
             btnReport.Size = new Size(280, 91);
@@ -82,13 +87,16 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(800, 450);
             Controls.Add(btnReport);
             Controls.Add(btnSales);
             Controls.Add(btnProducts);
             Controls.Add(btnClients);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "MainForm";
-            Text = "MainForm";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Home";
             ResumeLayout(false);
         }
 

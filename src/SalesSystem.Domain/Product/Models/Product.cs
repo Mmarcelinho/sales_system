@@ -5,7 +5,7 @@ namespace SalesSystem.Domain.Product.Models;
 public sealed class Product
 {
     internal Product() { }
-    
+
     private Product(string name, string description, decimal price, int stock)
     {
         Name = name;
@@ -34,7 +34,7 @@ public sealed class Product
 
     public void Update(string name, string description, decimal price, int stock)
     {
-       Validate(name, price, stock);
+        Validate(name, price, stock);
 
         Name = name.Trim();
         Description = description?.Trim() ?? string.Empty;
@@ -64,5 +64,4 @@ public sealed class Product
         if (stock < 0)
             throw new DomainException("O estoque não pode ser negativo.");
     }
-
 }
