@@ -1,7 +1,6 @@
 using Dapper;
 using SalesSystem.Domain.Sale.Models;
 using SalesSystem.Domain.Sale.Repositories;
-using SalesSystem.Infrastructure.Persistence.Common;
 
 namespace SalesSystem.Infrastructure.Persistence.Sale;
 

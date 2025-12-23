@@ -31,12 +31,13 @@
             btnClients = new Button();
             btnProducts = new Button();
             btnSales = new Button();
+            btnReport = new Button();
             SuspendLayout();
             // 
             // btnClients
             // 
             btnClients.BackColor = Color.FromArgb(224, 224, 224);
-            btnClients.Location = new Point(247, 21);
+            btnClients.Location = new Point(41, 42);
             btnClients.Name = "btnClients";
             btnClients.Size = new Size(280, 91);
             btnClients.TabIndex = 0;
@@ -47,7 +48,7 @@
             // btnProducts
             // 
             btnProducts.BackColor = Color.FromArgb(224, 224, 224);
-            btnProducts.Location = new Point(247, 151);
+            btnProducts.Location = new Point(432, 42);
             btnProducts.Name = "btnProducts";
             btnProducts.Size = new Size(280, 91);
             btnProducts.TabIndex = 1;
@@ -58,7 +59,7 @@
             // btnSales
             // 
             btnSales.BackColor = Color.FromArgb(224, 224, 224);
-            btnSales.Location = new Point(247, 295);
+            btnSales.Location = new Point(41, 245);
             btnSales.Name = "btnSales";
             btnSales.Size = new Size(280, 91);
             btnSales.TabIndex = 2;
@@ -66,11 +67,23 @@
             btnSales.UseVisualStyleBackColor = false;
             btnSales.Click += btnSales_Click;
             // 
+            // btnReport
+            // 
+            btnReport.BackColor = Color.FromArgb(224, 224, 224);
+            btnReport.Location = new Point(432, 245);
+            btnReport.Name = "btnReport";
+            btnReport.Size = new Size(280, 91);
+            btnReport.TabIndex = 3;
+            btnReport.Text = "Gerar relatório";
+            btnReport.UseVisualStyleBackColor = false;
+            btnReport.Click += btnReport_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnReport);
             Controls.Add(btnSales);
             Controls.Add(btnProducts);
             Controls.Add(btnClients);
@@ -84,5 +97,6 @@
         private Button btnClients;
         private Button btnProducts;
         private Button btnSales;
+        private Button btnReport;
     }
 }
