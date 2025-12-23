@@ -1,6 +1,7 @@
 using Dapper;
 using SalesSystem.Domain.Sale.Models;
 using SalesSystem.Domain.Sale.Repositories;
+using SalesSystem.Infrastructure.Persistence.Common;
 
 namespace SalesSystem.Infrastructure.Persistence.Sale;
 
@@ -52,6 +53,18 @@ public sealed class SaleRepository : ISaleRepository
     public async Task<bool> ExistsForClientAsync(int clientId)
     {
         var query = SaleQueries.ExistsForClient(clientId);
+
+        var result = await _session.Connection.ExecuteScalarAsync<int?>(
+            query.Query,
+            query.Parameters
+        );
+
+        return result.HasValue;
+    }
+
+    public async Task<bool> ExistsForProductAsync(int productId)
+    {
+        var query = SaleQueries.ExistsForProduct(productId);
 
         var result = await _session.Connection.ExecuteScalarAsync<int?>(
             query.Query,

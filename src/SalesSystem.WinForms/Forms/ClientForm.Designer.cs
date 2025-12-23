@@ -54,7 +54,7 @@
             // 
             // txtPhone
             // 
-            txtPhone.Location = new Point(475, 55);
+            txtPhone.Location = new Point(494, 55);
             txtPhone.Name = "txtPhone";
             txtPhone.PlaceholderText = "Telefone";
             txtPhone.Size = new Size(125, 27);
@@ -82,7 +82,7 @@
             // 
             // txtEmail
             // 
-            txtEmail.Location = new Point(303, 55);
+            txtEmail.Location = new Point(322, 55);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "Email";
             txtEmail.Size = new Size(125, 27);
@@ -90,7 +90,7 @@
             // 
             // txtName
             // 
-            txtName.Location = new Point(127, 55);
+            txtName.Location = new Point(150, 55);
             txtName.Name = "txtName";
             txtName.PlaceholderText = "Nome";
             txtName.Size = new Size(125, 27);
@@ -98,7 +98,7 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(206, 134);
+            btnDelete.Location = new Point(223, 134);
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(94, 29);
             btnDelete.TabIndex = 8;
