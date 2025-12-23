@@ -18,4 +18,11 @@ public partial class MainForm : Form
         var clientForm = scope.ServiceProvider.GetRequiredService<ClientForm>();
         clientForm.ShowDialog();
     }
+
+    private void btnProducts_Click(object sender, EventArgs e)
+    {
+        using var scope = _serviceProvider.CreateScope();
+        var clientForm = scope.ServiceProvider.GetRequiredService<ProductForm>();
+        clientForm.ShowDialog();
+    }
 }

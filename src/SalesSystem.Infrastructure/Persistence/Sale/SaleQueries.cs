@@ -40,4 +40,12 @@ public static class SaleQueries
             WHERE client_id = @ClientId
             LIMIT 1;
         """, new { ClientId = clientId });
+
+    public static QueryModel ExistsForProduct(int productId) =>
+        new("""
+            SELECT 1
+            FROM sale_items
+            WHERE product_id = @ProductId
+            LIMIT 1;
+        """, new { ProductId = productId });
 }

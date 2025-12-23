@@ -29,24 +29,37 @@
         private void InitializeComponent()
         {
             btnClients = new Button();
+            btnProducts = new Button();
             SuspendLayout();
             // 
             // btnClients
             // 
             btnClients.BackColor = SystemColors.Info;
-            btnClients.Location = new Point(543, 288);
+            btnClients.Location = new Point(21, 29);
             btnClients.Name = "btnClients";
-            btnClients.Size = new Size(94, 29);
+            btnClients.Size = new Size(280, 91);
             btnClients.TabIndex = 0;
             btnClients.Text = "Clientes";
             btnClients.UseVisualStyleBackColor = false;
             btnClients.Click += btnClients_Click;
+            // 
+            // btnProducts
+            // 
+            btnProducts.BackColor = SystemColors.Info;
+            btnProducts.Location = new Point(21, 148);
+            btnProducts.Name = "btnProducts";
+            btnProducts.Size = new Size(280, 91);
+            btnProducts.TabIndex = 1;
+            btnProducts.Text = "Produtos";
+            btnProducts.UseVisualStyleBackColor = false;
+            btnProducts.Click += btnProducts_Click;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnProducts);
             Controls.Add(btnClients);
             Name = "MainForm";
             Text = "MainForm";
@@ -56,5 +69,6 @@
         #endregion
 
         private Button btnClients;
+        private Button btnProducts;
     }
 }

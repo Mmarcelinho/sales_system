@@ -2,7 +2,6 @@
 using SalesSystem.Application.Clients.Delete;
 using SalesSystem.Application.Clients.List;
 using SalesSystem.Application.Clients.Update;
-using System.Xml.Linq;
 
 namespace SalesSystem.WinForms.Forms;
 
