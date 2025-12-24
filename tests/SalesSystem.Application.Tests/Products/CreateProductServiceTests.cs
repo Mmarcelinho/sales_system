@@ -28,6 +28,6 @@ public class CreateProductServiceTests
 
         await uow.Received(1).BeginAsync();
         await uow.Received(1).CommitAsync();
-        await repo.Received(1).AddAsync(Arg.Any<SalesSystem.Domain.Product.Models.Product>());
+        await repo.Received(1).AddAsync(Arg.Any<Domain.Product.Models.Product>());
     }
 }
